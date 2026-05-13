@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archimédův zákon – Interaktivní průvodce</title>
+    <meta name="description" content="Interaktivní a zábavný průvodce Archimédovým zákonem pro žáky základních škol. Prozkoumej vztlakovou sílu, vyzkoušej si experimenty a otestuj své znalosti!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigace -->
+    <nav id="main-nav">
+        <div class="nav-brand">🌊 Archimédův zákon</div>
+        <div class="nav-links">
+            <a href="#hero">Úvod</a>
+            <a href="#story">Příběh</a>
+            <a href="#explanation">Jak to funguje</a>
+            <a href="#simulator">Simulátor</a>
+            <a href="#facts">Zajímavosti</a>
+            <a href="#quiz">Kvíz</a>
+        </div>
+        <button id="nav-toggle" aria-label="Menu">☰</button>
+    </nav>
+
+    <!-- Hero sekce -->
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🏛️ Fyzika · 7. třída</div>
+            <h1>Archimédův zákon</h1>
+            <p class="hero-subtitle">Proč věci plavou? Proč potápěč klesá? Objevuj tajemství vztlakové síly!</p>
+            <a href="#story" class="hero-btn" id="start-btn">Pojď na to! 🚀</a>
+        </div>
+        <div class="hero-visual">
+            <div class="water-container-hero">
+                <div class="floating-object obj-ball" id="hero-ball">⚽</div>
+                <div class="floating-object obj-duck" id="hero-duck">🦆</div>
+                <div class="floating-object obj-ship" id="hero-ship">🚢</div>
+                <div class="water-surface"></div>
+                <div class="water-body">
+                    <div class="bubble b1"></div>
+                    <div class="bubble b2"></div>
+                    <div class="bubble b3"></div>
+                    <div class="bubble b4"></div>
+                    <div class="bubble b5"></div>
+                </div>
+            </div>
+        </div>
+        <div class="wave-divider">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,80 1440,60 L1440,120 L0,120 Z" fill="var(--water-deep)"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Příběh Archiméda -->
+    <section id="story">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-icon">📜</span>
+                <h2>Příběh starý 2000 let</h2>
+                <p class="section-desc">Jak se jeden génius dostal na stopu podvodníkovi</p>
+            </div>
+
+            <div class="story-timeline">
+                <div class="timeline-item reveal-on-scroll" data-delay="0">
+                    <div class="timeline-icon">👑</div>
+                    <div class="timeline-content">
+                        <h3>Králova výzva</h3>
+                        <p>Syrakuský král <strong>Hierón II.</strong> dal zlatníkovi zlato na výrobu koruny. Jenže měl podezření – co když zlatník část zlata ukradl a nahradil levnějším stříbrem?</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-on-scroll" data-delay="100">
+                    <div class="timeline-icon">🤔</div>
+                    <div class="timeline-content">
+                        <h3>Těžká úloha</h3>
+                        <p>Král zavolal <strong>Archiméda</strong> – nejchytřejšího muže v Syrakusách. Úkol? Zjistit, jestli je koruna ze zlata, aniž by ji poškodil. Archimédés přemýšlel a přemýšlel...</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-on-scroll" data-delay="200">
+                    <div class="timeline-icon">🛁</div>
+                    <div class="timeline-content">
+                        <h3>Heuréka!</h3>
+                        <p>Jednoho dne vlezl do vany plné vody. Voda přetekla přes okraj! Archimédés si uvědomil, že <strong>objem vytlačené vody odpovídá objemu ponořeného tělesa</strong>. Byl tak nadšený, že vyskočil z vany a nahý běžel ulicemi a křičel <em>„Heuréka!"</em> (Našel jsem!)</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-on-scroll" data-delay="300">
+                    <div class="timeline-icon">⚖️</div>
+                    <div class="timeline-content">
+                        <h3>Podvod odhalen!</h3>
+                        <p>Archimédés ponořil korunu do vody a porovnal vytlačenou vodu se stejně těžkým kusem čistého zlata. Koruna vytlačila <strong>více vody</strong> – nebyla z čistého zlata! Zlatník byl odhalen. 🕵️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vysvětlení -->
+    <section id="explanation">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-icon">🔬</span>
+                <h2>Jak to funguje?</h2>
+                <p class="section-desc">Archimédův zákon jednoduše a srozumitelně</p>
+            </div>
+
+            <div class="law-card reveal-on-scroll">
+                <div class="law-card-glow"></div>
+                <div class="law-quote">
+                    „Těleso ponořené do kapaliny je nadlehčováno vztlakovou silou, která se rovná <strong>tíze kapaliny tělesem vytlačené</strong>."
+                </div>
+                <div class="law-author">— Archimédés ze Syrakus (287–212 př. n. l.)</div>
+            </div>
+
+            <div class="formula-showcase reveal-on-scroll">
+                <div class="formula-box">
+                    <div class="formula-label">Vzorec pro vztlakovou sílu</div>
+                    <div class="formula">F<sub>vz</sub> = ρ · g · V</div>
+                    <div class="formula-legend">
+                        <div class="legend-item">
+                            <span class="legend-symbol">F<sub>vz</sub></span>
+                            <span class="legend-text">vztlaková síla (N)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-symbol">ρ</span>
+                            <span class="legend-text">hustota kapaliny (kg/m³)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-symbol">g</span>
+                            <span class="legend-text">gravitační zrychlení (≈ 10 m/s²)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-symbol">V</span>
+                            <span class="legend-text">objem ponořené části tělesa (m³)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concepts-grid">
+                <div class="concept-card reveal-on-scroll" data-delay="0">
+                    <div class="concept-icon">⬆️</div>
+                    <h3>Těleso plave</h3>
+                    <p>Hustota tělesa je <strong>menší</strong> než hustota kapaliny. Vztlaková síla vyrovná gravitaci.</p>
+                    <div class="concept-example">🪵 Dřevo na vodě</div>
+                    <div class="concept-visual float-demo">
+                        <div class="mini-water">
+                            <div class="mini-object floating">🟫</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concept-card reveal-on-scroll" data-delay="100">
+                    <div class="concept-icon">↔️</div>
+                    <h3>Těleso se vznáší</h3>
+                    <p>Hustota tělesa je <strong>stejná</strong> jako hustota kapaliny. Těleso zůstává tam, kde ho pustíš.</p>
+                    <div class="concept-example">🐟 Ryba s plovacím měchýřem</div>
+                    <div class="concept-visual hover-demo">
+                        <div class="mini-water">
+                            <div class="mini-object hovering">🟡</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concept-card reveal-on-scroll" data-delay="200">
+                    <div class="concept-icon">⬇️</div>
+                    <h3>Těleso klesá</h3>
+                    <p>Hustota tělesa je <strong>větší</strong> než hustota kapaliny. Gravitace je silnější než vztlak.</p>
+                    <div class="concept-example">🪨 Kámen ve vodě</div>
+                    <div class="concept-visual sink-demo">
+                        <div class="mini-water">
+                            <div class="mini-object sinking">⚫</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interaktivní simulátor -->
+    <section id="simulator">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-icon">🧪</span>
+                <h2>Interaktivní simulátor</h2>
+                <p class="section-desc">Přetáhni předměty do vody a pozoruj, co se stane!</p>
+            </div>
+
+            <div class="simulator-wrapper reveal-on-scroll">
+                <div class="sim-objects-shelf" id="objects-shelf">
+                    <div class="sim-object" draggable="true" data-density="500" data-name="Dřevo" data-emoji="🪵" id="sim-wood">
+                        <span class="sim-obj-emoji">🪵</span>
+                        <span class="sim-obj-name">Dřevo</span>
+                        <span class="sim-obj-density">500 kg/m³</span>
+                    </div>
+                    <div class="sim-object" draggable="true" data-density="920" data-name="Led" data-emoji="🧊" id="sim-ice">
+                        <span class="sim-obj-emoji">🧊</span>
+                        <span class="sim-obj-name">Led</span>
+                        <span class="sim-obj-density">920 kg/m³</span>
+                    </div>
+                    <div class="sim-object" draggable="true" data-density="1000" data-name="Voda (těleso)" data-emoji="💧" id="sim-water-obj">
+                        <span class="sim-obj-emoji">💧</span>
+                        <span class="sim-obj-name">Voda</span>
+                        <span class="sim-obj-density">1 000 kg/m³</span>
+                    </div>
+                    <div class="sim-object" draggable="true" data-density="2700" data-name="Hliník" data-emoji="🥫" id="sim-aluminium">
+                        <span class="sim-obj-emoji">🥫</span>
+                        <span class="sim-obj-name">Hliník</span>
+                        <span class="sim-obj-density">2 700 kg/m³</span>
+                    </div>
+                    <div class="sim-object" draggable="true" data-density="7874" data-name="Železo" data-emoji="⚙️" id="sim-iron">
+                        <span class="sim-obj-emoji">⚙️</span>
+                        <span class="sim-obj-name">Železo</span>
+                        <span class="sim-obj-density">7 874 kg/m³</span>
+                    </div>
+                    <div class="sim-object" draggable="true" data-density="19320" data-name="Zlato" data-emoji="🥇" id="sim-gold">
+                        <span class="sim-obj-emoji">🥇</span>
+                        <span class="sim-obj-name">Zlato</span>
+                        <span class="sim-obj-density">19 320 kg/m³</span>
+                    </div>
+                </div>
+
+                <div class="sim-tank-area">
+                    <div class="sim-liquid-selector">
+                        <label>Kapalina:</label>
+                        <button class="liquid-btn active" data-liquid-density="1000" data-liquid-name="Voda" id="btn-water">💧 Voda (1 000 kg/m³)</button>
+                        <button class="liquid-btn" data-liquid-density="1025" data-liquid-name="Mořská voda" id="btn-saltwater">🌊 Moř. voda (1 025 kg/m³)</button>
+                        <button class="liquid-btn" data-liquid-density="13534" data-liquid-name="Rtuť" id="btn-mercury">🪞 Rtuť (13 534 kg/m³)</button>
+                        <button class="liquid-btn" data-liquid-density="800" data-liquid-name="Olej" id="btn-oil">🫒 Olej (800 kg/m³)</button>
+                    </div>
+
+                    <div class="sim-tank" id="sim-tank">
+                        <div class="tank-label" id="tank-label">Přetáhni sem předmět!</div>
+                        <div class="tank-water" id="tank-water">
+                            <div class="tank-bubble tb1"></div>
+                            <div class="tank-bubble tb2"></div>
+                            <div class="tank-bubble tb3"></div>
+                        </div>
+                        <!-- Objects will be added here dynamically -->
+                    </div>
+
+                    <div class="sim-result" id="sim-result">
+                        <div class="result-placeholder">Vyber předmět a kapalinu pro zobrazení výsledků</div>
+                    </div>
+
+                    <button class="sim-reset-btn" id="sim-reset-btn">🔄 Resetovat</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zajímavosti -->
+    <section id="facts">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-icon">🤯</span>
+                <h2>Věděli jste, že...?</h2>
+                <p class="section-desc">Úžasné fakty o vztlaku a Archimédovi</p>
+            </div>
+
+            <div class="facts-carousel">
+                <div class="facts-track" id="facts-track">
+                    <div class="fact-card reveal-on-scroll">
+                        <div class="fact-number">#1</div>
+                        <div class="fact-icon">🚢</div>
+                        <h3>Obří lodě plavou!</h3>
+                        <p>Největší kontejnerová loď váží přes <strong>200 000 tun</strong>, ale díky svému tvaru (dutý trup) vytlačí tolik vody, že vztlaková síla ji udrží na hladině.</p>
+                    </div>
+
+                    <div class="fact-card reveal-on-scroll">
+                        <div class="fact-number">#2</div>
+                        <div class="fact-icon">🏊</div>
+                        <h3>Mrtvé moře</h3>
+                        <p>V Mrtvém moři je voda tak slaná (hustota cca <strong>1 240 kg/m³</strong>), že v ní můžeš ležet na hladině a číst si noviny! Lidské tělo má hustotu kolem 1 060 kg/m³.</p>
+                    </div>
+
+                    <div class="fact-card reveal-on-scroll">
+                        <div class="fact-number">#3</div>
+                        <div class="fact-icon">🎈</div>
+                        <h3>Vztlak i ve vzduchu</h3>
+                        <p>Archimédův zákon platí i pro <strong>plyny</strong>! Proto létají balóny naplněné héliem – hélium je lehčí než vzduch, a tak na balón působí vztlaková síla.</p>
+                    </div>
+
+                    <div class="fact-card reveal-on-scroll">
+                        <div class="fact-number">#4</div>
+                        <div class="fact-icon">🐠</div>
+                        <h3>Ryby jsou inženýři</h3>
+                        <p>Ryby mají <strong>plovací měchýř</strong> – nafukovací orgán, kterým regulují svůj objem a hustotu. Díky tomu se mohou vznášet v libovolné hloubce bez plavání!</p>
+                    </div>
+
+                    <div class="fact-card reveal-on-scroll">
+                        <div class="fact-number">#5</div>
+                        <div class="fact-icon">🧊</div>
+                        <h3>Led je zvláštní</h3>
+                        <p>Led má hustotu <strong>920 kg/m³</strong>, zatímco voda 1 000 kg/m³. Proto led plave! Kdyby tomu tak nebylo, jezera by zamrzala ode dna a ryby by nepřežily zimu.</p>
+                    </div>
+
+                    <div class="fact-card reveal-on-scroll">
+                        <div class="fact-number">#6</div>
+                        <div class="fact-icon">🌍</div>
+                        <h3>Archimédés – supergenius</h3>
+                        <p>Archimédés vynalezl také <strong>šnekové čerpadlo</strong> (dodnes se používá!), válečné stroje na obranu Syrakus a výpočet čísla π. Byl to jeden z největších vědců starověku.</p>
+                    </div>
+                </div>
+
+                <div class="facts-nav">
+                    <button class="facts-nav-btn" id="facts-prev" aria-label="Předchozí">❮</button>
+                    <div class="facts-dots" id="facts-dots"></div>
+                    <button class="facts-nav-btn" id="facts-next" aria-label="Další">❯</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kvíz -->
+    <section id="quiz">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-icon">🧠</span>
+                <h2>Otestuj se!</h2>
+                <p class="section-desc">Zvládneš odpovědět správně na všech 6 otázek?</p>
+            </div>
+
+            <div class="quiz-container" id="quiz-container">
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+                </div>
+                <div class="quiz-progress-text" id="quiz-progress-text">Otázka 1 z 6</div>
+
+                <div class="quiz-question-card" id="quiz-card">
+                    <div class="quiz-question" id="quiz-question"></div>
+                    <div class="quiz-options" id="quiz-options"></div>
+                    <div class="quiz-feedback" id="quiz-feedback"></div>
+                    <button class="quiz-next-btn" id="quiz-next-btn" style="display: none;">Další otázka →</button>
+                </div>
+
+                <div class="quiz-result" id="quiz-result" style="display: none;">
+                    <div class="result-emoji" id="result-emoji"></div>
+                    <div class="result-score" id="result-score"></div>
+                    <div class="result-message" id="result-message"></div>
+                    <button class="quiz-retry-btn" id="quiz-retry-btn">🔄 Zkusit znovu</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patička -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-wave">🌊</div>
+                <p>Vytvořeno s ❤️ pro zvídavé žáky</p>
+                <p class="footer-small">Archimédův zákon · Interaktivní průvodce fyzikou</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll-to-top tlačítko -->
+    <button id="scroll-top" aria-label="Nahoru" title="Zpět nahoru">⬆️</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
